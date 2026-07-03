@@ -9,3 +9,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Android Testift diff images
+/screenshot-tests-android-testify/src/androidTest/assets/screenshots/**/*.diff.png
