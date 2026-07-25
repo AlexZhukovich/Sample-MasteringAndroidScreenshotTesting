@@ -23,10 +23,10 @@ class MoodItemCardRuleScreenshotTests {
         const val FILE_PATH = "feature-home"
     }
 
-    @get:Rule(order = 1)
+    @get:Rule(order = 0)
     val dropshots = Dropshots()
 
-    @get:Rule(order = 2)
+    @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
 
     @Test

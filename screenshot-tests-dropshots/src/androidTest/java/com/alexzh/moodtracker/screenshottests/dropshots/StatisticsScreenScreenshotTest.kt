@@ -24,10 +24,10 @@ class StatisticsScreenScreenshotTest {
         const val FILE_PATH = "feature-statistics"
     }
 
-    @get:Rule(order = 1)
+    @get:Rule(order = 0)
     val dropshots = Dropshots()
 
-    @get:Rule(order = 2)
+    @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
 
     @Test

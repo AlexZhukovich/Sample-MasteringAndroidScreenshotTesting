@@ -14,7 +14,7 @@ import java.time.LocalDate
 
 class DateRangeSelectorScreenshotTest {
 
-    @get:Rule(order = 0)
+    @get:Rule
     val paparazzi = Paparazzi(
         deviceConfig = DeviceConfig.PIXEL_4,
         renderingMode = RenderingMode.SHRINK
