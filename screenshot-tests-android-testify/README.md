@@ -39,7 +39,7 @@ This command will:
 1. Build and install the test APK on the connected device
 2. Run all screenshot tests
 3. Capture screenshots for each test
-4. Pull the screenshots from the device
+4. Pull the screenshots from the device using the `./gradlew :screenshot-tests-android-testify:screenshotPull` command
 5. Save them as reference images in `screenshot-tests-android-testify/src/androidTest/assets/`
 
 ### Verify Screenshots Against Reference
