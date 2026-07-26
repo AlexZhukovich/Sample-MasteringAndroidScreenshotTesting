@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.composepreviewscanner.paparazzi
+package com.alexzh.moodtracker.screenshottests.previewscanner.paparazzi
 
 import android.content.res.Configuration.UI_MODE_NIGHT_MASK
 import android.content.res.Configuration.UI_MODE_NIGHT_YES

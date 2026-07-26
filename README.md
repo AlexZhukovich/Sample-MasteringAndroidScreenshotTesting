@@ -32,7 +32,7 @@ Each of the following modules implements the test cases (covering the design-sys
 
 - **screenshot-tests-android-testify**: Android Testify
 - **screenshot-tests-compose-preview**: Compose Preview Screenshot Testing
-- **screenshot-tests-compose-preview-scanner-paparazzi**: ComposablePreviewScanner with Paparazzi
+- **screenshot-tests-preview-scanner-paparazzi**: ComposablePreviewScanner with Paparazzi
 - **screenshot-tests-compose-preview-scanner-roborazzi**: ComposablePreviewScanner with Roborazzi
 - **screenshot-tests-dropshots**: Dropshots & AndroidUiTestingUtils with Dropshots
 - **screenshot-tests-paparazzi**: Paparazzi

@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.composepreviewscanner.paparazzi
+package com.alexzh.moodtracker.screenshottests.previewscanner.paparazzi
 
 /**
  * Based on the configuration from the [ComposablePreviewScanner](https://github.com/sergio-sastre/ComposablePreviewScanner) repository.
