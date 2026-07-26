@@ -227,7 +227,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Roborazzi (Preview Scanner) screenshot tests
-        run: ./gradlew :screenshot-tests-compose-preview-scanner-roborazzi:verifyRoborazziDebug
+        run: ./gradlew :screenshot-tests-preview-scanner-roborazzi:verifyRoborazziDebug
 
       - name: Upload Roborazzi report
         if: failure()
@@ -235,8 +235,8 @@ jobs:
         with:
           name: roborazzi-preview-scanner-report
           path: |
-            screenshot-tests-compose-preview-scanner-roborazzi/build/outputs/roborazzi/
-            screenshot-tests-compose-preview-scanner-roborazzi/build/reports/roborazzi/
+            screenshot-tests-preview-scanner-roborazzi/build/outputs/roborazzi/
+            screenshot-tests-preview-scanner-roborazzi/build/reports/roborazzi/
           retention-days: 1
           if-no-files-found: ignore
 

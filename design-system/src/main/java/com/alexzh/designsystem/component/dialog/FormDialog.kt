@@ -53,7 +53,7 @@ fun FormDialog(
  * Using `manualClockOptions` with `advanceTimeMillis = 0L` sets the virtual clock at the initial frame,
  * preventing endless animations (such as a blinking cursor) from running indefinitely.
  *
- * See the "screenshot-tests-compose-preview-scanner-roborazzi" module.
+ * See the "screenshot-tests-preview-scanner-roborazzi" module.
  */
 @RoboComposePreviewOptions(
     manualClockOptions = [ManualClockOptions(advanceTimeMillis = 0L)]

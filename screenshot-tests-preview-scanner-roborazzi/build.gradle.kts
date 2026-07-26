@@ -11,7 +11,7 @@ plugins {
 }
 
 android {
-    namespace = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi"
+    namespace = "com.alexzh.moodtracker.screenshottests.previewscanner.roborazzi"
     compileSdk = 36
 
     defaultConfig {
@@ -60,8 +60,8 @@ roborazzi {
         )
 
         // Set a custom ComposePreviewTester. Only one can be set at a time.
-        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi.FakeImageLoaderComposePreviewTester"
-//        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi.InspectionModeComposePreviewTester"
+        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.previewscanner.roborazzi.FakeImageLoaderComposePreviewTester"
+//        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.previewscanner.roborazzi.InspectionModeComposePreviewTester"
     }
 }
 
