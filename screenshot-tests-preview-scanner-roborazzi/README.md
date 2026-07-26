@@ -25,7 +25,7 @@ To generate golden screenshots from composable function annotated with `@Preview
 The screenshots will be saved to:
 
 ```
-screenshot-tests-preview-scanner-roborazzi/src/test/snapshots/
+screenshot-tests-preview-scanner-roborazzi/src/screenshots/
 ```
 
 ### Verify Screenshots Against Reference
