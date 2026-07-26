@@ -39,7 +39,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Record Paparazzi (Preview Scanner) screenshots
-        run: ./gradlew :screenshot-tests-compose-preview-scanner-paparazzi:recordPaparazziDebug
+        run: ./gradlew :screenshot-tests-preview-scanner-paparazzi:recordPaparazziDebug
 
       - name: Commit and push recorded screenshots
         run: |

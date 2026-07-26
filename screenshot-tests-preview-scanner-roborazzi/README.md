@@ -19,13 +19,13 @@ The following feature modules are included for testing:
 To generate golden screenshots from composable function annotated with `@Preview` that will be used as the baseline for comparisons:
 
 ```bash
-./gradlew :screenshot-tests-compose-preview-scanner-roborazzi:recordRoborazziDebug
+./gradlew :screenshot-tests-preview-scanner-roborazzi:recordRoborazziDebug
 ```
 
 The screenshots will be saved to:
 
 ```
-screenshot-tests-compose-preview-scanner-roborazzi/src/test/snapshots/
+screenshot-tests-preview-scanner-roborazzi/src/screenshots/
 ```
 
 ### Verify Screenshots Against Reference
@@ -33,5 +33,5 @@ screenshot-tests-compose-preview-scanner-roborazzi/src/test/snapshots/
 To run the screenshot tests and compare against golden images:
 
 ```bash
-./gradlew :screenshot-tests-compose-preview-scanner-roborazzi:verifyRoborazziDebug
+./gradlew :screenshot-tests-preview-scanner-roborazzi:verifyRoborazziDebug
 ```

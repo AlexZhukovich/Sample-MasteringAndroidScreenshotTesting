@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.composepreviewscanner.paparazzi
+package com.alexzh.moodtracker.screenshottests.previewscanner.paparazzi
 
 import app.cash.paparazzi.Paparazzi
 import org.junit.Rule

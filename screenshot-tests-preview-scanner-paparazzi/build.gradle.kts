@@ -1,17 +1,14 @@
-@file:OptIn(ExperimentalRoborazziApi::class)
-
-import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.roborazzi)
+    alias(libs.plugins.paparazzi)
 }
 
 android {
-    namespace = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi"
+    namespace = "com.alexzh.moodtracker.screenshottests.previewscanner.paparazzi"
     compileSdk = 36
 
     defaultConfig {
@@ -38,30 +35,15 @@ android {
     buildFeatures {
         compose = true
     }
+
     testOptions {
         unitTests {
-            isIncludeAndroidResources = true
-            isReturnDefaultValues = true
-            all {
-                it.systemProperties["robolectric.pixelCopyRenderMode"] = "hardware"
+            all { test ->
+                test.testLogging {
+                    showStandardStreams = true
+                }
             }
         }
-    }
-}
-
-roborazzi {
-    outputDir.set(file("src/screenshots"))
-    generateComposePreviewRobolectricTests {
-        enable = true
-        packages = listOf("com.alexzh.designsystem", "com.alexzh.moodtracker")
-        robolectricConfig = mapOf(
-            "sdk" to "[33]",
-            "qualifiers" to "RobolectricDeviceQualifiers.Pixel4",
-        )
-
-        // Set a custom ComposePreviewTester. Only one can be set at a time.
-        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi.FakeImageLoaderComposePreviewTester"
-//        testerQualifiedClassName = "com.alexzh.moodtracker.screenshottests.composepreviewscanner.roborazzi.InspectionModeComposePreviewTester"
     }
 }
 
@@ -82,18 +64,8 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
 
-    testImplementation(project(":screenshot-tests-common"))
     testImplementation(libs.junit)
-    testImplementation(libs.robolectric)
-    testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
-    testImplementation(libs.roborazzi.compose.preview.scanner.support)
-    testImplementation(libs.roborazzi.rule)
-    testImplementation(platform(libs.androidx.compose.bom))
-    testImplementation(libs.androidx.ui.test.junit4)
     testImplementation(libs.composable.preview.scanner.android)
-    testImplementation(libs.coil.compose)
-    testImplementation(libs.coil.test)
 
     debugImplementation(libs.androidx.ui.tooling)
 }
@@ -108,4 +80,7 @@ tasks.withType<Test> {
         ":feature-action-management:compileDebugKotlin",
         ":feature-widget:compileDebugKotlin"
     )
+
+    // Required for Paparazzi to find resources
+    systemProperty("paparazzi.test.resources", "true")
 }
