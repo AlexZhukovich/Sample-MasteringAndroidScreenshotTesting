@@ -1,7 +1,6 @@
 package com.alexzh.moodtracker.home.overview
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
@@ -62,6 +61,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
 import com.alexzh.designsystem.component.bars.TopAppBarAction
@@ -592,16 +592,17 @@ private fun MoodPreviewScreenContentCompact(
 
 @Composable
 private fun MoodPreviewPhotos(
-    photos: List<Uri>,
+    photos: List<String>,
     modifier: Modifier = Modifier
 ) {
+    val photoUris = remember(photos) { photos.map { it.toUri() } }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        photos.forEach { imageUri ->
+        photoUris.forEach { imageUri ->
             AsyncImage(
                 uri = imageUri,
                 modifier = Modifier

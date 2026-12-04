@@ -1,6 +1,7 @@
 package com.alexzh.moodtracker.home.edit.mood
 
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -88,7 +89,7 @@ class EditMoodScreenViewModel(
                 val moodRecord = moodRecordDataSource.getMoodRecordById(moodId)
                 if (moodRecord != null) {
                     val photoUris = moodRecord.photos.map { moodImage ->
-                        imagePathResolver.resolveImageUri(moodImage.photoPath)
+                        imagePathResolver.resolveImageUri(moodImage.photoPath).toString()
                     }
                     _uiState.update { currentState ->
                         currentState.copy(
@@ -144,7 +145,7 @@ class EditMoodScreenViewModel(
     private fun addPhoto(photoUri: Uri) {
         _uiState.update { currentState ->
             currentState.copy(
-                photos = currentState.photos + photoUri
+                photos = currentState.photos + photoUri.toString()
             )
         }
     }
@@ -222,13 +223,13 @@ class EditMoodScreenViewModel(
                     moodRecordDataSource.insertMoodRecordWithActions(
                         moodRecord = moodRecord,
                         actionIds = currentState.actionCategoryItems.selectedUserActivityIds,
-                        photoUris = currentState.photos
+                        photoUris = currentState.photos.map { it.toUri() }
                     )
                 } else {
                     moodRecordDataSource.updateMoodRecordWithActions(
                         moodRecord = moodRecord,
                         actionIds = currentState.actionCategoryItems.selectedUserActivityIds,
-                        photoUris = currentState.photos
+                        photoUris = currentState.photos.map { it.toUri() }
                     )
                 }
 

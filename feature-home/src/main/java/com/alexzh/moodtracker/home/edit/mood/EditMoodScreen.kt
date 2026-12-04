@@ -39,7 +39,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
 import com.alexzh.designsystem.component.bars.TopAppBarWithBackButton
@@ -448,7 +447,7 @@ class EditMoodScreenUiStateProvider : PreviewParameterProvider<EditMoodScreenUiS
                 note = "I had a great day",
                 iconShape = IconShape.ROUNDED_SQUARE,
                 photos = listOf(
-                    "content://media/external/images/media/1".toUri(),
+                    "content://media/external/images/media/1",
                 )
             )
         )

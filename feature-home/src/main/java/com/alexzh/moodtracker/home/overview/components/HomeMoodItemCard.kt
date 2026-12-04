@@ -12,6 +12,7 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -107,8 +108,9 @@ fun MoodItemCard(
             }
 
             if (moodItem.photos.isNotEmpty()) {
+                val photoUris = remember(moodItem.photos) { moodItem.photos.map { it.toUri() } }
                 PhotoThumbnailGrid(
-                    photos = moodItem.photos,
+                    photos = photoUris,
                     thumbnailSize = 40.dp,
                 )
             }
@@ -130,8 +132,8 @@ fun Preview_MoodItemCard_Action_Note_Photos() {
                     ActionItem(id = 1L, name = "Work")
                 ),
                 photos = listOf(
-                    "content://media/external/images/media/1".toUri(),
-                    "content://media/external/images/media/2".toUri()
+                    "content://media/external/images/media/1",
+                    "content://media/external/images/media/2"
                 )
             ),
             iconShape = IconShape.CIRCLE,
