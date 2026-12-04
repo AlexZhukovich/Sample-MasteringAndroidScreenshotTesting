@@ -10,7 +10,7 @@ plugins {
 
 android {
     namespace = "com.alexzh.moodtracker.screenshottests.composepreview"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

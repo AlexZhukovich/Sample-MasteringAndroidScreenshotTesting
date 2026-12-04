@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.alexzh.moodtracker.screenshottests.previewscanner.paparazzi"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
