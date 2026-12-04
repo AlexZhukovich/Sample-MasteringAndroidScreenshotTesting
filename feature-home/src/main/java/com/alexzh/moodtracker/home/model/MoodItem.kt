@@ -1,6 +1,5 @@
 package com.alexzh.moodtracker.home.model
 
-import android.net.Uri
 import com.alexzh.moodtracker.common.ui.model.ActionItem
 import com.alexzh.moodtracker.common.ui.model.LocalizedMood
 import java.time.LocalDateTime
@@ -15,7 +14,7 @@ data class MoodItem(
     val date: LocalDateTime,
     val note: String,
     val actions: List<ActionItem>,
-    val photos: List<Uri> = emptyList()
+    val photos: List<String> = emptyList()
 ) {
     fun formattedTime(locale: Locale = Locale.getDefault()): String =
         date.format(

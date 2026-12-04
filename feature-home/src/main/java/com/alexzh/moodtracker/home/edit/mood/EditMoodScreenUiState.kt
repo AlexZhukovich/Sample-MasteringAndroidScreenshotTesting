@@ -1,6 +1,5 @@
 package com.alexzh.moodtracker.home.edit.mood
 
-import android.net.Uri
 import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.common.ui.model.ActionCategoryItem
 import com.alexzh.moodtracker.common.ui.model.ActionItem
@@ -16,7 +15,7 @@ data class EditMoodScreenUiState(
     val selectedDate: LocalDate,
     val selectedTime: LocalTime = LocalTime.now(),
     val note: String = "",
-    val photos: List<Uri> = emptyList(),
+    val photos: List<String> = emptyList(),
     val isMoodDataLoaded: Boolean = false,
     val iconShape: IconShape = IconShape.CIRCLE
 ) {

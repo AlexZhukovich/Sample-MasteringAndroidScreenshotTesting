@@ -11,7 +11,11 @@ plugins {
 
 android {
     namespace = "com.alexzh.moodtracker"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.alexzh.moodtracker"
