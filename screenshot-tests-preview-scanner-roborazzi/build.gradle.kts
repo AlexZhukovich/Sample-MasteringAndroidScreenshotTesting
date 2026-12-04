@@ -12,7 +12,11 @@ plugins {
 
 android {
     namespace = "com.alexzh.moodtracker.screenshottests.previewscanner.roborazzi"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 26
