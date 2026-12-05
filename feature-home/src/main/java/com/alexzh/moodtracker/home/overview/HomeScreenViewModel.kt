@@ -123,7 +123,7 @@ class HomeScreenViewModel(
             )
         }
         val photoUris = moodRecord.photos.map { moodImage ->
-            imagePathResolver.resolveImageUri(moodImage.photoPath)
+            imagePathResolver.resolveImageUri(moodImage.photoPath).toString()
         }
         return MoodItem(
             id = moodRecord.id,

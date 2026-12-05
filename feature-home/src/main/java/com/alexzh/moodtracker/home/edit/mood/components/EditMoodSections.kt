@@ -340,9 +340,10 @@ private fun DateTimeItem(
 @Composable
 fun PhotosSection(
     modifier: Modifier = Modifier,
-    photos: List<Uri>,
+    photos: List<String>,
     onPhotoChange: (PhotoAction) -> Unit
 ) {
+    val photoUris = remember(photos) { photos.map { it.toUri() } }
     val photoPicker = if (LocalInspectionMode.current.not()) {
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.GetContent()
@@ -356,7 +357,7 @@ fun PhotosSection(
         title = stringResource(R.string.editMoodScreen_photos_label)
     ) {
         PhotoThumbnailGrid(
-            photos = photos,
+            photos = photoUris,
             thumbnailSize = 80.dp,
             editable = true,
             onRemove = { index -> onPhotoChange(PhotoAction.Remove(index)) },
@@ -476,8 +477,8 @@ fun Preview_PhotosSection_NotEmpty() {
         Surface {
             PhotosSection(
                 photos = listOf(
-                    "content://media/external/images/media/1".toUri(),
-                    "content://media/external/images/media/2".toUri()
+                    "content://media/external/images/media/1",
+                    "content://media/external/images/media/2"
                 ),
                 onPhotoChange = {}
             )
