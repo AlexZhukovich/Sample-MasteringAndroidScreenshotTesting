@@ -82,14 +82,13 @@ fun AverageDailyMoodChart(
 
     val totalBars = data.size
     val totalChartWidthDp = (barWidth + barSpacing) * totalBars
-    val scrollState = rememberScrollState()
+    val scrollOffsetPx = with(density) {
+        ((barWidth + barSpacing).toPx() * (scrollPosition - 1)).toInt().coerceAtLeast(0)
+    }
+    val scrollState = rememberScrollState(initial = scrollOffsetPx)
 
     LaunchedEffect(data) {
-        scrollState.scrollTo(
-            with(density) {
-                (barWidth + barSpacing).toPx() * (scrollPosition - 1)
-            }.toInt()
-        )
+        scrollState.scrollTo(scrollOffsetPx)
     }
 
     Row(
