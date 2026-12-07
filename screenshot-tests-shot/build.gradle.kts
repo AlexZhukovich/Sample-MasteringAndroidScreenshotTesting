@@ -41,6 +41,9 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        targetSdk = 36
+    }
 }
 
 dependencies {
