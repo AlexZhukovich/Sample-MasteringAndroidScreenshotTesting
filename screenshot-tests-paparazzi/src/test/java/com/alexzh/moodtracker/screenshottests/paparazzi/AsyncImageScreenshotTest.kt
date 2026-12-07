@@ -10,7 +10,7 @@ import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
-import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import com.android.ide.common.rendering.api.SessionParams.RenderingMode
 import org.junit.Rule
 import org.junit.Test

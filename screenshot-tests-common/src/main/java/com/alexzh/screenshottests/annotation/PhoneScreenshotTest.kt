@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.annotation
+package com.alexzh.screenshottests.annotation
 
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)

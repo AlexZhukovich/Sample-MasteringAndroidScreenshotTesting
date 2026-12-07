@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.common
+package com.alexzh.screenshottests.common
 
 import android.content.Context
 import androidx.compose.ui.graphics.Color

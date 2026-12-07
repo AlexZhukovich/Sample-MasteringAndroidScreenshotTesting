@@ -398,9 +398,11 @@ jobs:
           - device: phone
             profile: pixel_4
             api-level: 29
+            not-annotation: com.alexzh.screenshottests.annotation.FoldableScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
           - device: foldable
             profile: pixel_fold
             api-level: 34
+            not-annotation: com.alexzh.screenshottests.annotation.PhoneScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
 
     steps:
       - name: Checkout code
@@ -441,7 +443,9 @@ jobs:
           target: default
           arch: x86_64
           profile: ${{ matrix.profile }}
-          script: ./gradlew :screenshot-tests-shot:debugExecuteScreenshotTests
+          script: >-
+            ./gradlew :screenshot-tests-shot:debugExecuteScreenshotTests
+            -Pandroid.testInstrumentationRunnerArguments.notAnnotation=${{ matrix.not-annotation }}
 
       - name: Upload Shot report
         if: failure()

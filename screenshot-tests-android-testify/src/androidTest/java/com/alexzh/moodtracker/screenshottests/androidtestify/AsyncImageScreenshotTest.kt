@@ -11,7 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.annotation.DelicateCoilApi
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
-import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import dev.testify.ComposableScreenshotRule
 import dev.testify.annotation.ScreenshotInstrumentation
 import org.junit.Rule

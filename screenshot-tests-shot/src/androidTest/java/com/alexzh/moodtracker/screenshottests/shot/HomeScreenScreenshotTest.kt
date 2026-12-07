@@ -10,7 +10,7 @@ import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.HomeScreenContent
 import com.alexzh.moodtracker.home.overview.HomeScreenUiState
-import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
+import com.alexzh.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test

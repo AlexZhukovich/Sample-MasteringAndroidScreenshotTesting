@@ -5,7 +5,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alexzh.designsystem.core.theme.AppTheme
 import com.alexzh.moodtracker.core.domain.model.IconShape
-import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
+import com.alexzh.screenshottests.common.deviceConfigSuffix
 import com.alexzh.moodtracker.statistics.ActionImpactChartData
 import com.alexzh.moodtracker.statistics.AverageDailyMoodChartData
 import com.alexzh.moodtracker.statistics.SelectedDateRangeData

@@ -1,4 +1,4 @@
-package com.alexzh.moodtracker.screenshottests.common
+package com.alexzh.screenshottests.common
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.window.layout.WindowMetricsCalculator

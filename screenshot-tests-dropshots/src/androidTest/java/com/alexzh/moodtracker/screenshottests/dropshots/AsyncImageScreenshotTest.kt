@@ -13,7 +13,7 @@ import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
-import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
 import org.junit.Test
