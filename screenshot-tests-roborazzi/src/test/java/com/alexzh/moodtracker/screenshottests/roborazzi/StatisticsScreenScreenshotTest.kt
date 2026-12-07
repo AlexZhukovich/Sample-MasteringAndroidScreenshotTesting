@@ -134,8 +134,9 @@ class StatisticsScreenScreenshotTest {
             }
         }
 
+        val prefix = "src/screenshots/${this::class.java.name}"
         composeTestRule.onRoot().captureRoboImage(
-            "src/screenshots/formfactors/$deviceType/statisticsScreen_success.png"
+            "$prefix.statisticsScreen_success-$deviceType.png"
         )
     }
 
