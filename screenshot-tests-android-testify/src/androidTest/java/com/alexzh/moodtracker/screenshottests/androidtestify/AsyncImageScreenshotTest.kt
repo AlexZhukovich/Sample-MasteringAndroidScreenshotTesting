@@ -8,9 +8,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import coil3.annotation.DelicateCoilApi
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import dev.testify.ComposableScreenshotRule
 import dev.testify.annotation.ScreenshotInstrumentation
@@ -30,7 +30,7 @@ class AsyncImageScreenshotTest {
     @get:Rule(order = 1)
     val composableScreenshotRule = ComposableScreenshotRule()
 
-    @OptIn(DelicateCoilApi::class)
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun asyncImage_fakeImageLoader() {
@@ -46,7 +46,7 @@ class AsyncImageScreenshotTest {
             .assertSame()
     }
 
-    @OptIn(DelicateCoilApi::class)
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun asyncImage_inspectionMode() {
