@@ -71,6 +71,17 @@ jobs:
             -Pandroid.testInstrumentationRunnerArguments.notAnnotation=${{ matrix.not-annotation }}
             -Precord
 
+      - name: Upload Shot report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shot-record-report-${{ matrix.device }}
+          path: |
+            screenshot-tests-shot/build/reports/shot/
+            screenshot-tests-shot/build/reports/androidTests/connected/
+          retention-days: 1
+          if-no-files-found: ignore
+
       - name: Upload recorded screenshots
         uses: actions/upload-artifact@v7
         with:
