@@ -388,9 +388,19 @@ jobs:
           if-no-files-found: ignore
 
   shot-tests:
-    name: 'Run Tests: Shot'
+    name: 'Run Tests: Shot (${{ matrix.device }})'
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: phone
+            profile: pixel_4
+            api-level: 29
+          - device: foldable
+            profile: pixel_fold
+            api-level: 34
 
     steps:
       - name: Checkout code
@@ -427,17 +437,17 @@ jobs:
       - name: Run Shot screenshot tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api-level }}
           target: default
           arch: x86_64
-          profile: pixel_4
+          profile: ${{ matrix.profile }}
           script: ./gradlew :screenshot-tests-shot:debugExecuteScreenshotTests
 
       - name: Upload Shot report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: shot-report
+          name: shot-report-${{ matrix.device }}
           path: screenshot-tests-shot/build/reports/shot/
           retention-days: 1
           if-no-files-found: ignore

@@ -61,6 +61,7 @@ dependencies {
 
     androidTestImplementation(project(":screenshot-tests-common"))
     androidTestImplementation(libs.shot)
+    androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.test.rules)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)

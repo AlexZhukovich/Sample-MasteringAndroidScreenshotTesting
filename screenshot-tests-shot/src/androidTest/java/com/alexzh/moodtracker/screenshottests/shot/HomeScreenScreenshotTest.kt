@@ -10,6 +10,7 @@ import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.HomeScreenContent
 import com.alexzh.moodtracker.home.overview.HomeScreenUiState
+import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test
@@ -47,7 +48,10 @@ class HomeScreenScreenshotTest : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "homeScreen_Loading_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -74,7 +78,10 @@ class HomeScreenScreenshotTest : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "homeScreen_Empty_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -122,7 +129,10 @@ class HomeScreenScreenshotTest : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "homeScreen_HasMultipleMoodItems_CircleIcon_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -170,6 +180,9 @@ class HomeScreenScreenshotTest : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "homeScreen_HasMultipleMoodItems_RoundedSquareIcon_${deviceConfigSuffix()}"
+        )
     }
 }

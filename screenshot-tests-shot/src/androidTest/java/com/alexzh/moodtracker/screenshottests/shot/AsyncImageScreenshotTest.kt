@@ -13,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
 import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test
@@ -39,7 +40,10 @@ class AsyncImageScreenshotTest : ScreenshotTest {
                 )
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "asyncImage_fakeImageLoader_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -54,6 +58,9 @@ class AsyncImageScreenshotTest : ScreenshotTest {
                 }
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "asyncImage_inspectionMode_${deviceConfigSuffix()}"
+        )
     }
 }

@@ -9,6 +9,7 @@ import com.alexzh.moodtracker.common.ui.model.LocalizedMood
 import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.components.MoodItemCard
+import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +42,10 @@ class MoodItemCardScreenshotTests : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "moodItemCard_SingleAction_HasShortNote_CircleIcon_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -65,7 +69,10 @@ class MoodItemCardScreenshotTests : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "moodItemCard_MultipleActions_WithoutNote_CircleIcon_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -86,6 +93,9 @@ class MoodItemCardScreenshotTests : ScreenshotTest {
             }
         }
 
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "moodItemCard_WithoutActions_HasShortNote_CircleIcon_${deviceConfigSuffix()}"
+        )
     }
 }

@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alexzh.designsystem.component.selector.daterangeselector.DateRangeSelector
 import com.alexzh.designsystem.component.selector.daterangeselector.rememberDateRangeSelectorState
 import com.alexzh.designsystem.core.theme.AppTheme
+import com.alexzh.moodtracker.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +33,10 @@ class DateRangeSelectorScreenshotTest : ScreenshotTest {
                 DateRangeSelector(state = state)
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "dateRangeSelector_SelectedDayIsTheSameAsCurrentDay_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -49,7 +53,10 @@ class DateRangeSelectorScreenshotTest : ScreenshotTest {
                 DateRangeSelector(state = state)
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "dateRangeSelector_SelectedDayIsDifferentFromCurrentDay_${deviceConfigSuffix()}"
+        )
     }
 
     @Test
@@ -66,6 +73,9 @@ class DateRangeSelectorScreenshotTest : ScreenshotTest {
                 DateRangeSelector(state = state)
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "dateRangeSelector_SelectedDayIsTenDaysBeforeCurrentDay_${deviceConfigSuffix()}"
+        )
     }
 }
