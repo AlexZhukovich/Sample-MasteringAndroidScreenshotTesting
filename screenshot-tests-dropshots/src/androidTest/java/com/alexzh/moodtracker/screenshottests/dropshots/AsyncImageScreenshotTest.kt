@@ -13,6 +13,7 @@ import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
@@ -35,6 +36,7 @@ class AsyncImageScreenshotTest {
     @get:Rule(order = 2)
     val composeTestRule = createComposeRule()
 
+    @PhoneScreenshotTest
     @Test
     fun asyncImage_fakeImageLoader() {
         composeTestRule.setContent {
@@ -53,6 +55,7 @@ class AsyncImageScreenshotTest {
         )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun asyncImage_inspectionMode() {
         composeTestRule.setContent {

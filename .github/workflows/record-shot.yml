@@ -89,6 +89,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.ref_name }}
+          # A Personal Access Token (PAT) is required so the follow-up push re-triggers other workflows.
+          # The default GITHUB_TOKEN does not trigger workflow runs.
           token: ${{ secrets.PAT_SCREENSHOT_TESTS }}
 
       - name: Remove existing screenshots

@@ -12,6 +12,7 @@ import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.HomeScreenContent
 import com.alexzh.moodtracker.home.overview.HomeScreenUiState
+import com.alexzh.screenshottests.common.deviceConfigSuffix
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
 import org.junit.Test
@@ -57,7 +58,7 @@ class HomeScreenScreenshotTest {
 
         dropshots.assertSnapshot(
             bitmap = composeTestRule.onRoot().captureToImage().asAndroidBitmap(),
-            name = "homeScreen_Loading",
+            name = "homeScreen_Loading_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }
@@ -88,7 +89,7 @@ class HomeScreenScreenshotTest {
 
         dropshots.assertSnapshot(
             bitmap = composeTestRule.onRoot().captureToImage().asAndroidBitmap(),
-            name = "homeScreen_Empty",
+            name = "homeScreen_Empty_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }
@@ -140,7 +141,7 @@ class HomeScreenScreenshotTest {
 
         dropshots.assertSnapshot(
             bitmap = composeTestRule.onRoot().captureToImage().asAndroidBitmap(),
-            name = "homeScreen_HasMultipleMoodItems_CircleIcon",
+            name = "homeScreen_HasMultipleMoodItems_CircleIcon_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }
@@ -192,7 +193,7 @@ class HomeScreenScreenshotTest {
 
         dropshots.assertSnapshot(
             bitmap = composeTestRule.onRoot().captureToImage().asAndroidBitmap(),
-            name = "homeScreen_HasMultipleMoodItems_RoundedSquareIcon",
+            name = "homeScreen_HasMultipleMoodItems_RoundedSquareIcon_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }
