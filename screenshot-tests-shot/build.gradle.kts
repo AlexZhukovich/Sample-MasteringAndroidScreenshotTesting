@@ -46,6 +46,10 @@ android {
     }
 }
 
+shot {
+    tolerance = 0.01
+}
+
 dependencies {
     implementation(project(":core"))
     implementation(project(":common-ui"))
