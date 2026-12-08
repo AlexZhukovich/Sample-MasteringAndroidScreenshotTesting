@@ -78,7 +78,7 @@ class EditMoodScreenUsingAndroidUiTestingUtilsScreenshotTests {
 
         dropshots.assertSnapshot(
             view = activityScenarioForComposableRule.composeView,
-            name = "editMoodScreen_success_landscape_largeFontSize_dark_${deviceConfigSuffix()}",
+            name = "editMoodScreen_success_land_largeFont_dark_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }
