@@ -1,7 +1,7 @@
 package com.alexzh.moodtracker.screenshottests.previewscanner.roborazzi
 
 import androidx.test.core.app.ApplicationProvider
-import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.common.FakeImageLoaderRule
 import com.github.takahirom.roborazzi.AndroidComposePreviewTester
 import com.github.takahirom.roborazzi.ComposePreviewTester
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi

@@ -8,6 +8,7 @@ import com.alexzh.moodtracker.common.ui.model.LocalizedMood
 import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.components.MoodItemCard
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
 import org.junit.Test
@@ -41,6 +42,7 @@ class MoodItemCardUsingAndroidUiTestingUtilsScreenshotTests {
         )
     )
 
+    @PhoneScreenshotTest
     @Test
     fun moodItemCard_SingleAction_HasShortNote_CircleIcon() {
         activityScenarioForComposableRule
@@ -72,6 +74,7 @@ class MoodItemCardUsingAndroidUiTestingUtilsScreenshotTests {
         )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun moodItemCard_MultipleActions_WithoutNote_CircleIcon() {
         activityScenarioForComposableRule
@@ -104,6 +107,7 @@ class MoodItemCardUsingAndroidUiTestingUtilsScreenshotTests {
         )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun moodItemCard_WithoutActions_HasShortNote_CircleIcon() {
         activityScenarioForComposableRule

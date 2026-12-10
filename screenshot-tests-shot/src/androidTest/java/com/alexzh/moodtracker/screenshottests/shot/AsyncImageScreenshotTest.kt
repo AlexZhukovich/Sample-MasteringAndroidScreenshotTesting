@@ -12,7 +12,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alexzh.designsystem.component.media.AsyncImage
 import com.alexzh.designsystem.core.theme.AppTheme
-import com.alexzh.moodtracker.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
+import com.alexzh.screenshottests.common.FakeImageLoaderRule
+import com.alexzh.screenshottests.common.deviceConfigSuffix
 import com.karumi.shot.ScreenshotTest
 import org.junit.Rule
 import org.junit.Test
@@ -29,6 +31,7 @@ class AsyncImageScreenshotTest : ScreenshotTest {
     @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
 
+    @PhoneScreenshotTest
     @Test
     fun asyncImage_fakeImageLoader() {
         composeTestRule.setContent {
@@ -39,9 +42,13 @@ class AsyncImageScreenshotTest : ScreenshotTest {
                 )
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "asyncImage_fakeImageLoader_${deviceConfigSuffix()}"
+        )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun asyncImage_inspectionMode() {
         composeTestRule.setContent {
@@ -54,6 +61,9 @@ class AsyncImageScreenshotTest : ScreenshotTest {
                 }
             }
         }
-        compareScreenshot(composeTestRule.onRoot())
+        compareScreenshot(
+            node = composeTestRule.onRoot(),
+            name = "asyncImage_inspectionMode_${deviceConfigSuffix()}"
+        )
     }
 }

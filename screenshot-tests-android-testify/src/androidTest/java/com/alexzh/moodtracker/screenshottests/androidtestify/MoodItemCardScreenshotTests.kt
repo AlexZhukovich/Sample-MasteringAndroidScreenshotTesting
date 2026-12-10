@@ -7,6 +7,7 @@ import com.alexzh.moodtracker.common.ui.model.LocalizedMood
 import com.alexzh.moodtracker.core.domain.model.IconShape
 import com.alexzh.moodtracker.home.model.MoodItem
 import com.alexzh.moodtracker.home.overview.components.MoodItemCard
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import dev.testify.ComposableScreenshotRule
 import dev.testify.annotation.ScreenshotInstrumentation
 import org.junit.Rule
@@ -21,6 +22,7 @@ class MoodItemCardScreenshotTests {
     @get:Rule
     val rule = ComposableScreenshotRule()
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun moodItemCard_SingleAction_HasShortNote_CircleIcon() {
@@ -45,6 +47,7 @@ class MoodItemCardScreenshotTests {
             .assertSame()
     }
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun moodItemCard_MultipleActions_WithoutNote_CircleIcon() {
@@ -70,6 +73,7 @@ class MoodItemCardScreenshotTests {
             .assertSame()
     }
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun moodItemCard_WithoutActions_HasShortNote_CircleIcon() {

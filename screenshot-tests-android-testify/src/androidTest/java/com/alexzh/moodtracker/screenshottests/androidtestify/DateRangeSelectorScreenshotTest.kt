@@ -4,6 +4,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alexzh.designsystem.component.selector.daterangeselector.DateRangeSelector
 import com.alexzh.designsystem.component.selector.daterangeselector.rememberDateRangeSelectorState
 import com.alexzh.designsystem.core.theme.AppTheme
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import dev.testify.ComposableScreenshotRule
 import dev.testify.annotation.ScreenshotInstrumentation
 import org.junit.Rule
@@ -18,6 +19,7 @@ class DateRangeSelectorScreenshotTest {
     @get:Rule
     val rule = ComposableScreenshotRule()
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun dateRangeSelector_SelectedDayIsTheSameAsCurrentDay() {
@@ -37,6 +39,7 @@ class DateRangeSelectorScreenshotTest {
             .assertSame()
     }
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun dateRangeSelector_SelectedDayIsDifferentFromCurrentDay() {
@@ -56,6 +59,7 @@ class DateRangeSelectorScreenshotTest {
             .assertSame()
     }
 
+    @PhoneScreenshotTest
     @ScreenshotInstrumentation
     @Test
     fun dateRangeSelector_SelectedDayIsTenDaysBeforeCurrentDay() {

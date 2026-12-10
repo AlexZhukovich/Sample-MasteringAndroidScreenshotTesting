@@ -9,6 +9,7 @@ import com.alexzh.moodtracker.home.edit.mood.EditMoodScreenContent
 import com.alexzh.moodtracker.home.edit.mood.EditMoodScreenUiState
 import com.alexzh.moodtracker.home.edit.mood.SelectableActionCategories
 import com.alexzh.moodtracker.home.edit.mood.SelectableMoodItems
+import com.alexzh.screenshottests.common.deviceConfigSuffix
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
 import org.junit.Test
@@ -77,7 +78,7 @@ class EditMoodScreenUsingAndroidUiTestingUtilsScreenshotTests {
 
         dropshots.assertSnapshot(
             view = activityScenarioForComposableRule.composeView,
-            name = "editMoodScreen_success_landscape_largeFontSize_english_dark",
+            name = "editMoodScreen_success_land_largeFont_dark_${deviceConfigSuffix()}",
             filePath = FILE_PATH
         )
     }

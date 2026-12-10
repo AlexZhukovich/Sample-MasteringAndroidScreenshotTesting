@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onRoot
 import com.alexzh.designsystem.component.selector.daterangeselector.DateRangeSelector
 import com.alexzh.designsystem.component.selector.daterangeselector.rememberDateRangeSelectorState
 import com.alexzh.designsystem.core.theme.AppTheme
+import com.alexzh.screenshottests.annotation.PhoneScreenshotTest
 import com.dropbox.dropshots.Dropshots
 import org.junit.Rule
 import org.junit.Test
@@ -24,6 +25,7 @@ class DateRangeSelectorScreenshotTest {
     @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
 
+    @PhoneScreenshotTest
     @Test
     fun dateRangeSelector_SelectedDayIsTheSameAsCurrentDay() {
         composeTestRule.setContent {
@@ -46,6 +48,7 @@ class DateRangeSelectorScreenshotTest {
         )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun dateRangeSelector_SelectedDayIsDifferentFromCurrentDay() {
         composeTestRule.setContent {
@@ -68,6 +71,7 @@ class DateRangeSelectorScreenshotTest {
         )
     }
 
+    @PhoneScreenshotTest
     @Test
     fun dateRangeSelector_SelectedDayIsTenDaysBeforeCurrentDay() {
         composeTestRule.setContent {

@@ -45,9 +45,21 @@ jobs:
         run: ./gradlew assembleDebug
 
   android-testify-tests:
-    name: 'Run Tests: Android Testify'
+    name: 'Run Tests: Android Testify (${{ matrix.device }})'
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: phone
+            profile: pixel_4
+            api-level: 29
+            not-annotation: com.alexzh.screenshottests.annotation.FoldableScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
+          - device: foldable
+            profile: pixel_fold
+            api-level: 34
+            not-annotation: com.alexzh.screenshottests.annotation.PhoneScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
 
     steps:
       - name: Checkout code
@@ -84,24 +96,25 @@ jobs:
       - name: Run Android Testify screenshot tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api-level }}
           target: default
           arch: x86_64
-          profile: pixel_4
+          profile: ${{ matrix.profile }}
           script: >-
-            ./gradlew --continue
-            :screenshot-tests-android-testify:screenshotTest
-            :screenshot-tests-android-testify:screenshotPull
-            :screenshot-tests-android-testify:reportPull
+            ./gradlew :screenshot-tests-android-testify:connectedDebugAndroidTest
+            -Pandroid.testInstrumentationRunnerArguments.notAnnotation=${{ matrix.not-annotation }}
+            -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+            || (./gradlew :screenshot-tests-android-testify:screenshotPull :screenshot-tests-android-testify:reportPull; exit 1)
 
       - name: Upload Android Testify report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: android-testify-report
+          name: android-testify-report-${{ matrix.device }}
           path: |
             screenshot-tests-android-testify/src/androidTest/assets/screenshots/**/*.diff.png
             screenshot-tests-android-testify/report.yml
+            screenshot-tests-android-testify/build/reports/androidTests/connected/
           retention-days: 1
           if-no-files-found: ignore
 
@@ -241,9 +254,21 @@ jobs:
           if-no-files-found: ignore
 
   dropshots-tests:
-    name: 'Run Tests: Dropshots'
+    name: 'Run Tests: Dropshots (${{ matrix.device }})'
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: phone
+            profile: pixel_4
+            api-level: 29
+            not-annotation: com.alexzh.screenshottests.annotation.FoldableScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
+          - device: foldable
+            profile: pixel_fold
+            api-level: 34
+            not-annotation: com.alexzh.screenshottests.annotation.PhoneScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
 
     steps:
       - name: Checkout code
@@ -280,17 +305,19 @@ jobs:
       - name: Run Dropshots screenshot tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api-level }}
           target: default
           arch: x86_64
-          profile: pixel_4
-          script: ./gradlew :screenshot-tests-dropshots:connectedDebugAndroidTest
+          profile: ${{ matrix.profile }}
+          script: >-
+            ./gradlew :screenshot-tests-dropshots:connectedDebugAndroidTest
+            -Pandroid.testInstrumentationRunnerArguments.notAnnotation=${{ matrix.not-annotation }}
 
       - name: Upload Dropshots report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: dropshots-report
+          name: dropshots-report-${{ matrix.device }}
           path: |
             screenshot-tests-dropshots/build/test-results/dropshots/
             screenshot-tests-dropshots/build/reports/androidTests/connected/
@@ -388,9 +415,21 @@ jobs:
           if-no-files-found: ignore
 
   shot-tests:
-    name: 'Run Tests: Shot'
+    name: 'Run Tests: Shot (${{ matrix.device }})'
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: phone
+            profile: pixel_4
+            api-level: 29
+            not-annotation: com.alexzh.screenshottests.annotation.FoldableScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
+          - device: foldable
+            profile: pixel_fold
+            api-level: 34
+            not-annotation: com.alexzh.screenshottests.annotation.PhoneScreenshotTest,com.alexzh.screenshottests.annotation.TabletScreenshotTest
 
     steps:
       - name: Checkout code
@@ -427,17 +466,19 @@ jobs:
       - name: Run Shot screenshot tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api-level }}
           target: default
           arch: x86_64
-          profile: pixel_4
-          script: ./gradlew :screenshot-tests-shot:debugExecuteScreenshotTests
+          profile: ${{ matrix.profile }}
+          script: >-
+            ./gradlew :screenshot-tests-shot:debugExecuteScreenshotTests
+            -Pandroid.testInstrumentationRunnerArguments.notAnnotation=${{ matrix.not-annotation }}
 
       - name: Upload Shot report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: shot-report
+          name: shot-report-${{ matrix.device }}
           path: screenshot-tests-shot/build/reports/shot/
           retention-days: 1
           if-no-files-found: ignore
